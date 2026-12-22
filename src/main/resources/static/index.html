@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse Chat</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.6.1/dist/sockjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">P</div>
+        <div>
+          <h1>Pulse</h1>
+          <p>Community chat</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-heading">
+          <span>ROOM</span>
+          <span class="live-dot"></span>
+        </div>
+        <div class="room-card active">
+          <span class="hash">#</span>
+          <span>general</span>
+          <span class="room-badge">LIVE</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section people-section">
+        <div class="section-heading">
+          <span>PEOPLE HERE</span>
+          <span id="online-count" class="count-pill">0</span>
+        </div>
+        <ul id="user-list" class="user-list">
+          <li class="empty-users">Waiting for people…</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="connection-indicator">
+          <span id="connection-dot" class="status-dot"></span>
+          <span id="connection-label">Not connected</span>
+        </div>
+        <div class="profile">
+          <div class="avatar self-avatar" id="profile-avatar">?</div>
+          <div class="profile-info">
+            <strong id="profile-name">Guest</strong>
+            <span>You</span>
+          </div>
+          <button id="change-name" class="icon-button" title="Change username" aria-label="Change username">···</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="chat-panel">
+      <header class="chat-header">
+        <div>
+          <div class="chat-title"><span class="hash">#</span> general</div>
+          <p>A place for everyone to chat</p>
+        </div>
+        <div class="header-right">
+          <span class="header-live"><span class="live-dot"></span> Live room</span>
+        </div>
+      </header>
+
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="welcome-card">
+          <div class="welcome-icon">✦</div>
+          <h2>Welcome to #general</h2>
+          <p>This is the beginning of the conversation. Say hello!</p>
+        </div>
+      </div>
+
+      <form id="message-form" class="composer">
+        <div class="composer-box">
+          <input id="message-input" type="text" placeholder="Message #general…" autocomplete="off" maxlength="2000" disabled />
+          <button id="send-button" type="submit" disabled aria-label="Send message">
+            <span>Send</span><span class="send-arrow">↗</span>
+          </button>
+        </div>
+        <div class="composer-hint">Be kind. Keep the conversation flowing.</div>
+      </form>
+    </section>
+  </main>
+
+  <div id="join-overlay" class="overlay">
+    <form id="join-form" class="join-card">
+      <div class="join-logo">P</div>
+      <p class="eyebrow">WELCOME TO PULSE</p>
+      <h2>Join the conversation</h2>
+      <p class="join-description">Choose a username to enter the general chat room.</p>
+      <label for="username-input">Your username</label>
+      <input id="username-input" type="text" placeholder="e.g. Alex" maxlength="30" required autocomplete="nickname" />
+      <button type="submit" class="join-button">Join chat <span>→</span></button>
+      <p id="join-error" class="error-message"></p>
+    </form>
+  </div>
+</body>
+</html>
